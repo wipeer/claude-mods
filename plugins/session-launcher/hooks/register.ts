@@ -113,7 +113,7 @@ async function runFirst($: $, argvs: string[][], cwd: string) {
 export const register: Register = (on, options) => {
   const launcher = (options.launcher as Launcher | undefined) ?? 'terminal'
   const roots = (options.roots as string | undefined) ?? ''
-  const kind = (options.kind as Kind | undefined) ?? 'server'
+  const kind = (options.kind as Kind | undefined) ?? 'interactive'
 
   on('session.start', async ($, e, next) => {
     const spec = {

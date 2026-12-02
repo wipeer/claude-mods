@@ -8,7 +8,7 @@ Start a fresh Claude Code session without leaving the one you're in, from your d
 /fresh-session ...  same as /fs
 ```
 
-It does what you would do by hand, `cd <folder>` and then `claude remote-control --permission-mode auto`, in a new terminal window, named `<folder> - <yyyymmdd-hhmm>` (folder name plus local date and time, e.g. `catan - 20261030-0757`). The session shows up in claude.ai/code and the Claude mobile app as soon as it connects, and from there you can start more sessions in that folder.
+It does what you would do by hand, `cd <folder>` and then `claude --permission-mode auto --remote-control`, in a new terminal window, named `<folder> - <yyyymmdd-hhmm>` (folder name plus local date and time, e.g. `catan - 20261030-0757`). The session shows up in claude.ai/code and the Claude mobile app as soon as it connects, and from there you can start more sessions in that folder.
 
 ## Session kind
 
@@ -16,10 +16,10 @@ The `kind` option picks the command:
 
 | `kind` | Command | Use it when |
 | --- | --- | --- |
-| `server` (default) | `claude remote-control --permission-mode auto --name "<folder> - <yyyymmdd-hhmm>"` | You work from the phone or the web. The window only shows the server's status. |
-| `interactive` | `claude --permission-mode auto --remote-control "<folder> - <yyyymmdd-hhmm>"` | You also want to type in the terminal window itself. |
+| `interactive` (default) | `claude --permission-mode auto --remote-control "<folder> - <yyyymmdd-hhmm>"` | You want the Claude Code CLI straight away, usable in the window and from other devices. Works any number of times per folder. |
+| `server` | `claude remote-control --permission-mode auto --name "<folder> - <yyyymmdd-hhmm>"` | You work from the phone or the web. The window only shows the server's status. |
 
-`claude remote-control` serves a folder only once per computer. If a server is already running there, it prints `This folder is already served...` and gives up after about a minute. The window then starts the `interactive` command instead, so `/fs` always ends with a fresh session.
+With `kind: server`, note that `claude remote-control` serves a folder only once per computer. If a server is already running there, it prints `This folder is already served...` and gives up after about a minute. The window then starts the `interactive` command instead, so `/fs` always ends with a fresh session.
 
 ## Finding the folder
 

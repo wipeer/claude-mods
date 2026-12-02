@@ -55,7 +55,7 @@ describe('session-launcher', () => {
     expect(desktopUrl('C:\\a b')).toBe('claude://code/new?folder=C%3A%5Ca%20b')
   })
 
-  test('/fs with no folder starts in the session folder', async ($, on) => {
+  test('/fs with no folder starts the interactive CLI in the session folder', async ($, on) => {
     const runs: string[][] = []
     windows(on, runs)
     const r = await $.command.run({ command: 'fs' })
@@ -64,18 +64,18 @@ describe('session-launcher', () => {
     expect(name).toMatch(/^claude-mods - \d{8}-\d{4}$/)
     expect(runs[0].slice(0, 7)).toEqual(['wt.exe', '-w', 'new', '--title', name, '-d', 'C:\\_projects\\claude-mods'])
     expect(r.text).toContain('Started a fresh session in C:\\_projects\\claude-mods')
-    expect(runs[0].slice(7, 15)).toEqual(['cmd.exe', '/c', 'claude', 'remote-control', '--permission-mode', 'auto', '--name', name])
+    expect(runs[0].slice(7)).toEqual(['claude', '--permission-mode', 'auto', '--remote-control', name])
   })
 
-  test('interactive kind runs claude --remote-control', { options: { kind: 'interactive' } }, async ($, on) => {
+  test('server kind runs claude remote-control first', { options: { kind: 'server' } }, async ($, on) => {
     const runs: string[][] = []
     windows(on, runs)
     await $.command.run({ command: 'fs' })
-    expect(runs[0].slice(7)).toEqual(['claude', '--permission-mode', 'auto', '--remote-control', runs[0][4]])
+    expect(runs[0].slice(7, 15)).toEqual(['cmd.exe', '/c', 'claude', 'remote-control', '--permission-mode', 'auto', '--name', runs[0][4]])
     expect(runs[0][4]).toMatch(/^claude-mods - \d{8}-\d{4}$/)
   })
 
-  test('/fresh-session <name> finds a sibling folder and falls back to start', async ($, on) => {
+  test('/fresh-session <name> finds a sibling folder and falls back to start', { options: { kind: 'server' } }, async ($, on) => {
     const runs: string[][] = []
     windows(on, runs, ['wt.exe'])
     const r = await $.command.run({ command: 'fresh-session', args: 'catan' })
